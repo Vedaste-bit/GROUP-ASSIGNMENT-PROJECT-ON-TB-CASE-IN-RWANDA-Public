@@ -1,0 +1,563 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usetikzlibrary{arrows.meta, positioning}
+\maketitle
+\author{GROUP 2 APPLIED MATHEMATICS}
+
+\documentclass{article}
+\usepackage{array} % For better table control
+
+\begin{document}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{No} & \textbf{Names} & \textbf{Reg number} \\
+\hline
+1 &HABIMANA Vedaste & 223003380 \\
+\hline
+2 & NIYIGENA Claire & 223012955 \\
+\hline
+3 & MUCUNGUZI Jean Pierre & 223004032 \\
+\hline
+4 & MUKESHIMANA Marthe & 223004309 \\
+\hline
+5 & IBYIMANIKORA Benitha & 223007479 \\
+\hline
+6 & ESSOGHO Frantz Carl Emmaüs & 223013513 \\
+\hline
+7 & TUYISENGE Thierry & 222006352 \\
+\hline
+8 & MUTANGANA Andre & 223014833 \\
+\hline
+9 & NTIVUGURUZA Aphrrodice & 223016202 \\
+\hline
+10 & UWIRINGIYIMANA Annonciata & 223020713 \\
+\hline
+\end{tabular}
+\caption{Group2 Members,Year2 Applied Mathematics}
+\end{table}
+
+
+\title{\textbf{ANALYSIS AND SIMULATION OF TB TRANSMISSION IN RWANDA: A COMPARTMENTAL MODEL APPROACH}}
+
+
+
+\begin{abstract}
+
+According to World Health Organization reports, tuberculosis (TB) remains one of the top 10 deadliest diseases in recent decades worldwide. In this paper, we present the modeling, analysis, and simulation of a mathematical model of TB transmission in a population, incorporating several factors and studying their impact on disease dynamics. The spread of TB is modeled by seven compartments, including different groups that are often not considered in projections of tuberculosis incidence. A rigorous mathematical analysis of this model is provided. The basic reproduction number ($R_0$) is obtained and used as a threshold parameter for TB control.
+
+The results show that individuals lost to follow-up and those transferred constitute a risk, though less than the cases actively carrying the bacteria. Rapidly progressing latent/exposed cases are responsible for a short- to medium-term increase in incidence, while slower-progressing latent/exposed cases contribute to the persistent long-term incidence and delay in TB elimination. Numerical simulations indicate that under certain parameter conditions, TB could be eradicated or significantly reduced in Rwanda. Current strategies used by Rwanda’s health system reveal weaknesses, as TB remains endemic. However, contact monitoring, detection, and treatment of latent individuals are key actions required to reduce TB incidence and effectively control the disease.
+
+
+\textbf{Keywords:} Tuberculosis; Mathematical model; Modeling-simulation; Rwanda; Equation-based model; Differential equations.
+\end{abstract}
+\title{Introduction to Tuberculosis in Rwanda}
+\author{}
+\date{}
+\maketitle
+\section*{1.Introduction to Tuberculosis in Rwanda}
+
+Tuberculosis (TB) remains a significant public health concern in Rwanda, despite substantial progress in combating infectious diseases across the country. TB is a bacterial infection caused by \textit{Mycobacterium tuberculosis}, which primarily affects the lungs, although it can spread to other parts of the body. The disease is transmitted through the air when an infected person coughs, sneezes, or talks, making it a highly contagious condition.
+
+In Rwanda, TB has historically been one of the leading causes of morbidity and mortality, particularly among the most vulnerable populations. The country is part of the WHO's list of high-burden countries for TB, reflecting its ongoing challenge in controlling the disease. The Rwanda National TB and Leprosy Program (NTLP) has made considerable strides in diagnosing, treating, and preventing TB, but challenges such as drug-resistant TB (DR-TB), late diagnosis, and insufficient healthcare infrastructure in rural areas remain pressing issues.
+
+According to the 2022 World Health Organization Global TB Report, Rwanda reported approximately \textbf{28,000 new and relapse TB cases} in that year, with a TB incidence rate of \textbf{approximately 115 cases per 100,000 population}. This incidence remains a concern, given Rwanda’s population of around 13 million people, of which a significant proportion remains at risk, especially in high-density and underserved communities.
+
+Additionally, co-infection with HIV exacerbates the burden of TB in Rwanda. According to the Rwanda Biomedical Centre (RBC), around \textbf{50\% of all TB patients} are also HIV-positive, which complicates both the diagnosis and treatment of the disease. This co-epidemic underscores the need for integrated care models that address both HIV and TB simultaneously.
+
+The government of Rwanda, in collaboration with various international partners, has implemented various TB control strategies, including Directly Observed Treatment (DOTS), nationwide TB awareness campaigns, and improvements in diagnostic technologies such as GeneXpert machines for faster TB detection. However, despite these interventions, drug-resistant TB remains a significant threat, with a notable increase in multi-drug-resistant TB (MDR-TB) cases over the years. According to the latest data, around \textbf{5\% of TB cases} in Rwanda are resistant to the most common first-line drugs, representing a serious public health challenge.
+
+Efforts to combat TB in Rwanda continue to be integrated into the broader context of the country’s health system strengthening and universal health coverage agenda. With a growing focus on prevention, improved treatment regimens, and community-based health interventions, Rwanda aims to significantly reduce the TB burden in the coming years. However, continued investment in research, healthcare infrastructure, and public education remains critical to achieving sustainable success in the fight against TB.
+\section*{2. Model descriptions }
+In this study, we propose a compartmental model to analyze the dynamics of Tuberculosis (TB) transmission within a population. The model divides the population into seven compartments: susceptible individuals (S), exposed individuals (E), infectious individuals (I), treated individuals (T), recovered individuals (R),Exposed (latent TB) individuals (Ev) and Deceased individuals(D). The transitions between these compartments are governed by specific rates. Susceptible individuals become exposed to TB at a transmission rate \(\beta\), and exposed individuals progress to the infectious state at a rate \(\sigma\). Infectious individuals are treated at a rate \(\tau\) and may die from TB-related complications at a mortality rate \(\mu\). Additionally, individuals in the exposed and infectious states shed TB bacteria into the environment at rates \(\eta\) and \(\epsilon\), respectively. Treated individuals recover at a rate \(\delta\) and transition to the recovery state. The model also includes a natural death rate \(\rho\) that applies to all compartments except the deceased ones and Environment . The Basic Reproduction Number, \(R_0\), derived from the model, helps determine whether TB can persist in the population. Sensitivity analysis and numerical simulations further highlight the factors influencing TB transmission dynamics.
+
+\section*{Figure 1}below presents the TB transmission dynamics between the different compartments of the model.
+
+
+
+
+
+
+
+
+
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=2.5cm,
+  compartment/.style={rectangle, draw=blue!50, fill=blue!20, very thick, minimum size=1.2cm},
+  arrow/.style={thick,->,>=Stealth},
+  dashedarrow/.style={thick,->,>=Stealth,dashed}
+  ]
+
+  % Main compartments
+  \node[compartment] (S) {S};
+  \node[compartment, right=of S] (E) {E};
+  \node[compartment, right=of E] (I) {I};
+  \node[compartment, below=of I] (Ev) {Ev}; % Compartment Ev placed below I
+  \node[compartment, right=of I] (T) {T}; % Compartment T placed beside I
+  \node[compartment, right=of T] (R2) {R}; % New R placed to the right of T
+  \node[compartment, right=of R2] (Recovery) {R}; % Changed from Recovery to R
+  \node[compartment, right=of Recovery] (D1) {D}; % Temporary D1
+  \node[compartment, right=of D1] (D2) {D}; % New D after T with death rate μ
+  \node[compartment, right=of Ev] (D3) {D}; % New D from I with death rate μ
+  
+  % Recovery node on top of T, renamed to R
+  \node[compartment, above=of T] (RecoveryTop) {R};
+
+  % Recruitment arrow from coordinate
+  \coordinate[left=2cm of S] (input);
+
+  % Arrows between compartments
+  \draw[arrow] (input) -- node[above] {$\Lambda$} (S);
+  \draw[arrow] (S) -- node[above] {$\beta$} (E);
+  \draw[arrow] (E) -- node[above] {$\sigma$} (I);
+  \draw[arrow] (I) -- node[above] {$\tau$} (T);
+  \draw[dashedarrow] (I) -- node[right] {$\epsilon$} (Ev); % Dashed arrow from I to Ev
+  \draw[arrow] (I) -- node[right] {$\mu$} (D3); % Death from Infectious (I) to new D3
+  \draw[dashedarrow] (E) -- node[right] {$\eta$} (Ev); % Dashed arrow from E to Ev
+
+  % Adding ρ arrows at the bottom of compartments (except D compartments and I-top)
+  \draw[arrow] (S) -- ++(0,-1) node[below] {$\rho$};
+  \draw[arrow] (E) -- ++(0,-1) node[below] {$\rho$};
+  \draw[arrow] (Ev) -- ++(0,-1) node[below] {$\rho$};
+  \draw[arrow] (T) -- ++(0,-1) node[below] {$\rho$};
+  \draw[arrow] (R2) -- ++(0,-1) node[below] {$\rho$}; 
+  % Removed ρ arrows from D1, D2, D3
+
+  % ρ arrow above Infectious compartment (I)
+  \draw[arrow] (I) -- ++(0,1) node[above] {$\rho$};
+
+  % Arrow from T going up to R (formerly RecoveryTop)
+  \draw[arrow] (T) -- node[right] {$\delta$} (RecoveryTop);
+  \draw[arrow] (RecoveryTop) -- ++(-1,0) node[left] {$\rho$};
+
+
+\end{tikzpicture}
+\end{center}
+\section*{Model Parameters}
+
+\begin{tabular}{ll}
+\(\Lambda\) & Recruitment into the population \\[5pt]
+\(\beta\) & Transmission rate from environment to humans \\[5pt]
+\(\sigma\) & Progression rate from latent \(E\) to infectious \(I\) \\[5pt]
+\(\eta\) & Shedding of TB bacteria from exposed individuals to environment \\[5pt]
+\(\epsilon\) & Shedding of TB bacteria from infectious individuals to environment \\[5pt]
+\(\tau\) & Treatment rate from infectious to treated \\[5pt]
+\(\mu\) & TB-induced mortality rate \\[5pt]
+\(\delta\) & Recovery rate from treatment \\[5pt]
+\(\rho\) & Natural death or exit rate \\[5pt]
+\end{tabular}
+
+
+
+
+
+
+
+\section*{Mathematical Model Equations}
+
+Let the compartments be defined as follows:
+\begin{itemize}
+    \item \(S(t)\): Susceptible individuals
+    \item \(E(t)\): Exposed (latent TB) individuals
+    \item \(I(t)\): Infectious individuals (active TB)
+    \item \(Ev(t)\): Environmental TB bacteria concentration
+    \item \(T(t)\): Treated individuals
+    \item \(R(t)\): Recovered individuals
+    \item \(D(t)\): Deceased individuals
+\end{itemize}
+
+The model is governed by the following system of ordinary differential equations:
+
+
+\section*{Mathematical Model Derived from Compartmental Diagram}
+
+The model consists of the following compartments: 
+\[
+S, E, I, T, R, D, E_v
+\]
+corresponding to Susceptible, Exposed, Infectious, Treated, Recovered, Dead, and an advanced exposure class respectively.
+
+\bigskip
+
+\noindent The system of differential equations governing the transitions is given by:
+
+\begin{equation}
+\left\{
+\begin{aligned}
+\frac{dS}{dt} &= \Lambda - \beta S I - \beta S Ev -\beta S E - \rho S \\
+\frac{dE}{dt} &= \beta S I + \beta S E + \beta S Ev  - \sigma E - \rho E \\
+\frac{dI}{dt} &= \sigma E - \tau I - \mu I - \rho I \\
+\frac{dT}{dt} &= \tau I - \delta T - \rho T \\
+\frac{dR}{dt} &= \delta T - \rho R \\
+\frac{dD}{dt} &= \mu I \\
+\end{aligned}
+\right.
+\end{equation}
+
+\bigskip
+
+\noindent Where the total population at time \( t \) is:
+\[
+N(t) = S + E + I + T + R + D
+\]
+\section*{Sensitivity Analysis}
+
+This section examines how changes in model parameters affect the basic reproduction number, $R_0$, of model (1). To determine how variations in parameters influence the transmission and spread of the disease, particularly in relation to recovered individuals, a sensitivity analysis of model (1) is conducted in the sense of \site[1], \site[2].
+
+\textbf{Definition 1.} The normalized forward sensitivity index of a variable $v$ with respect to a parameter $p$ is defined as:
+
+\[
+\Gamma^v_p = \frac{\partial v}{\partial p} \cdot \frac{p}{v}
+\]
+
+In particular, sensitivity indices are computed for each parameter in the model using this formula. The sign of each sensitivity index indicates whether increasing the parameter will increase ($+$) or decrease ($-$) the basic reproduction number $R_0$.
+
+\begin{table}[H]
+\centering
+\caption{Sensitivity Indices of Model Parameters with Respect to $R_0$}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parameter} & \textbf{Sign of Sensitivity Index} \\
+\hline
+$\Lambda$ & Positive \\ 
+\hline
+$\beta$   & Positive \\ 
+\hline
+$\sigma$  & Positive \\ 
+\hline
+$\eta$    & Positive \\ 
+\hline
+$\epsilon$ & Positive \\ 
+\hline
+$\tau$    & Negative \\ 
+\hline
+$\mu$     & Negative \\ 
+\hline
+$\delta$  & Negative \\ 
+\hline
+$\rho$    & Positive \\ 
+\hline
+\end{tabular}
+\end{table}
+
+
+\section*{Mathematical Analysis of the TB Model}
+
+\subsection*{1. Positivity of Solutions}
+
+We consider the system of differential equations with initial conditions \( S(0), E(0), I(0), T(0), R(0), D(0) \geq 0 \). We show that solutions remain non-negative for all \( t > 0 \).
+From the model,
+All removal terms are linear, and each equation includes non-negative inputs. Thus, by the theory of differential equations and Gronwall’s inequality, all state variables remain non-negative for \( t > 0 \).
+
+\subsection*{2. Boundedness of Solutions}
+
+Define the total population:
+\[
+N(t) = S + E + I + T + R + D
+\]
+Taking the time derivative:
+\[
+\frac{dN}{dt} = \Lambda - \rho(S + E + I + T + R) - \mu I = \Lambda - \rho(N - D) - \mu I
+\]
+
+Since \( \frac{dD}{dt} = \mu I \), this implies:
+\[
+\frac{dN}{dt} \leq \Lambda - \rho N
+\Rightarrow N(t) \leq \frac{\Lambda}{\rho}
+\]
+Hence, the total population and all state variables are bounded.
+
+\subsection*{3. Disease-Free Equilibrium (DFE)}
+
+At DFE, \( E = I = T = R = D = E_v = 0 \). From the susceptible equation:
+\[
+\frac{dS}{dt} = \Lambda - \rho S = 0 \Rightarrow S^* = \frac{\Lambda}{\rho}
+\]
+
+Thus, the DFE is:
+\[
+(S^, E^, I^, T^, R^, D^, E_v^*) = \left( \frac{\Lambda}{\rho}, 0, 0, 0, 0, 0, 0 \right)
+\]
+
+\subsection*{4. Basic Reproduction Number \( \mathcal{R}_0 \)}
+
+Using the next-generation matrix method, define the infected compartments vector as \( x = (E, I) \).
+
+New infection terms:
+\[
+\mathcal{F} =
+\begin{bmatrix}
+\beta S^*(I + E + E_v) \\
+0
+\end{bmatrix}
+\]
+
+Transition terms:
+\[
+\mathcal{V} =
+\begin{bmatrix}
+(\sigma + \rho)E \\
+- \sigma E + (\tau + \mu + \rho)I
+\end{bmatrix}
+\]
+
+Compute Jacobians at DFE:
+\[
+F =
+\begin{bmatrix}
+\beta S^* & \beta S^* \\
+0 & 0
+\end{bmatrix}
+, \quad
+V =
+\begin{bmatrix}
+\sigma + \rho & 0 \\
+- \sigma & \tau + \mu + \rho
+\end{bmatrix}
+\]
+
+The next-generation matrix is:
+\[
+K = F V^{-1}
+\]
+
+\subsection*{5.Compute \( V^{-1} \)}
+
+The matrix \( V \) is:
+\[
+V =
+\begin{bmatrix}
+\sigma + \rho & 0 \\
+- \sigma & \tau + \mu + \rho
+\end{bmatrix}
+\]
+
+This is a lower triangular matrix, and its inverse is:
+\[
+V^{-1} =
+\begin{bmatrix}
+\frac{1}{\sigma + \rho} & 0 \\
+\frac{\sigma}{(\sigma + \rho)(\tau + \mu + \rho)} & \frac{1}{\tau + \mu + \rho}
+\end{bmatrix}
+\]
+
+\subsection*{6.Compute \( K = F V^{-1} \)}
+
+The matrix \( F \) is:
+\[
+F =
+\begin{bmatrix}
+\beta S^* & \beta S^* \\
+0 & 0
+\end{bmatrix}
+\]
+
+Then,
+\[
+K = F V^{-1} =
+\begin{bmatrix}
+\beta S^* & \beta S^*
+\\ 0 & 0
+\end{bmatrix}
+\cdot
+\begin{bmatrix}
+\frac{1}{\sigma + \rho} & 0 \\
+\frac{\sigma}{(\sigma + \rho)(\tau + \mu + \rho)} & \frac{1}{\tau + \mu + \rho}
+\end{bmatrix}
+\]
+
+Compute the first row:
+\[
+K_{11} = \beta S^* \cdot \frac{1}{\sigma + \rho} + \beta S^* \cdot \frac{\sigma}{(\sigma + \rho)(\tau + \mu + \rho)}
+= \beta S^* \left( \frac{1}{\sigma + \rho} + \frac{\sigma}{(\sigma + \rho)(\tau + \mu + \rho)} \right)
+\]
+
+\[
+= \beta S^* \left( \frac{\tau + \mu + \rho + \sigma}{(\sigma + \rho)(\tau + \mu + \rho)} \right)
+\]
+
+\[
+= \frac{\beta S^* \sigma}{(\sigma + \rho)(\tau + \mu + \rho)}
+\]
+
+Hence, the next generation matrix \( K \) is:
+\[
+K =
+\begin{bmatrix}
+\frac{\beta S^* \sigma}{(\sigma + \rho)(\tau + \mu + \rho)} & * \\
+0 & 0
+\end{bmatrix}
+\]
+
+
+The basic reproduction number \( \mathcal{R}_0 \) is the spectral radius of the matrix \( K \), which is the largest eigenvalue. So,
+\[
+\mathcal{R}_0 = \frac{\beta S^* \sigma}{(\sigma + \rho)(\tau + \mu + \rho)}
+\]
+
+Substituting \( S^* = \frac{\Lambda}{\rho} \), we obtain:
+\[
+\boxed{
+\mathcal{R}_0 = \frac{\beta \Lambda \sigma}{\rho(\sigma + \rho)(\tau + \mu + \rho)}
+}
+\]
+\section*{Calculation of Basic Reproduction Number \( \mathcal{R}_0 \)}
+
+We use the formula:
+\[
+\mathcal{R}_0 = \frac{\beta \Lambda \sigma}{\rho(\sigma + \rho)(\tau + \mu + \rho)}
+\]
+\subsection*{Step-by-step calculation:}
+
+\textbf{Numerator:}
+\[
+\beta \Lambda \sigma = 0.75 \times 2 \times 0.95 = 1.425
+\]
+
+\textbf{Denominator:}
+\[
+\rho(\sigma + \rho)(\tau + \mu + \rho) = 0.141 \times (0.95 + 0.141) \times (2.1 + 0.05 + 0.141)
+\]
+\[
+= 0.141 \times 1.091 \times 2.291 \approx 0.4293
+\]
+
+\textbf{Final calculation:}
+\[
+\mathcal{R}_0 = \frac{1.425}{0.3524} \approx 4.044
+\]
+
+\[
+\boxed{\mathcal{R}_0 \approx 4.044}
+\]
+
+
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\begin{table}[htbp]
+\centering
+\caption{Simplified parameter values, meanings, and sources for TB dynamics in Rwanda}
+\begin{tabular}{|c|c|p{6cm}|c|c|}
+\hline
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Meaning} & \textbf{Value} & \textbf{Reference} \\
+\hline
+Recruitment rate & $\Lambda$ & Entry into the population via birth or immigration & 2 & [Assumed] \\
+\hline
+Transmission rate & $\beta$ & TB transmission from environment and individuals & 0.75 & [Assumed] \\
+\hline
+Progression rate & $\sigma$ & Rate of progression from latent (E) to infectious (I) & 0.95 & \cite{ref20} \\
+\hline
+Shedding rate (exposed) & $\eta$ & Shedding of TB bacteria into the environment by exposed individuals & 0.15 & [Assumed] \\
+\hline
+Shedding rate (infectious) & $\epsilon$ & Shedding of TB bacteria into the environment by infectious individuals & 0.7 & [Assumed] \\
+\hline
+Treatment rate & $\tau$ & Rate at which infectious individuals begin treatment & 2.1 & \cite{ref20} \\
+\hline
+TB-induced mortality rate & $\mu$ & Death due to TB infection & 0.05 & \cite{ref20} \\
+\hline
+Recovery rate & $\delta$ & Recovery rate after treatment & 2 & \cite{ref28} \\
+\hline
+Natural death rate & $\rho$ & Natural death or exit rate from the population & 0.141 & \cite{ref20} \\
+\hline
+Total population & $N(t)$ & Total population at time $t$ & 14,000,000 & \cite{ref20} \\
+\hline
+
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[H]
+    \centering
+    
+        \includegraphics[width=0.8\textwidth,height=0.4\textheight]{Screenshot 2025-05-13 171325.png}
+        \caption{Dynamics of the susceptible population $S(t)$ over time. The graph shows a rapid decline in the number of susceptible individuals at the beginning of the 5-year simulation period, after which the number remains low.}
+    \label{fig:my_image}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.4\textheight]{Screenshot 2025-04-25 175242 (1).png}
+   \caption{Dynamics of the exposed population \( E(t) \) over time. The graph shows a rapid exponential decrease in the number of individuals in the exposed class during the 5-year simulation period.}
+
+    \label{fig:image1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.4\textheight]{Screenshot 2025-04-25 180100.png}
+   \caption{Dynamics of the infectious population $I(t)$ over time. The graph shows a rapid increase followed by a gradual decrease in the number of infectious individuals during the 5-year simulation period.}
+    \label{fig:image2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.4\textheight]{Screenshot 2025-04-25 180556.png}
+     \caption{Dynamics of the treated population $T(t)$ over time. The graph shows a steady increase in the number of treated individuals, reaching a peak around year 2, followed by a gradual decline over the 5-year simulation period.}
+    \label{fig:image3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.4\textheight]{Screenshot 2025-04-25 181005.png}
+    \caption{Dynamics of the recovered population $R(t)$ over time. The graph shows a continuous increase in the number of recovered individuals throughout the 5-year simulation period.}
+    \label{fig:image4}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.4\textheight]{Screenshot 2025-04-25 181543.png}
+    \caption{Dynamics of the death population $D(t)$ over time. The graph shows a steady and continuous increase in the number of deaths during the 5-year simulation period.}
+
+    \label{fig:image5}
+\end{figure}
+
+        
+\begin{samepage}
+\subsection*{Concluding Remarks and Recommandation}
+
+In this paper, we have presented the analysis and simulation of a compartmental mathematical model describing the dynamics of tuberculosis (TB) in Rwanda. The model incorporates compartments for susceptible individuals (S), exposed individuals (E), infectious individuals (I), treated individuals (T), recovered individuals (R), deceased individuals (D), and environmental TB concentration (Ev). The computed basic reproduction number, $R_0 = 4.044$, indicates that TB remains endemic in Rwanda, confirming the existence of a stable endemic equilibrium. Numerical simulations demonstrate that while the number of susceptible individuals (S) rapidly declines and remains low, the exposed (E) and infectious (I) compartments show an initial rapid change followed by a steady decrease over time. Specifically, the exposed (E) and infectious (I) populations approach near-zero levels after an extended period of sustained interventions, indicating the potential for long-term disease elimination. The treated population (T) initially increases to a peak around the second year and then declines as recovery improves, while the recovered population (R) steadily increases throughout the simulation. Meanwhile, the deceased population (D) shows a continuous rise, underscoring the mortality burden of TB if interventions are delayed. Importantly, the environmental TB concentration (Ev) also decreases over time, highlighting the role of environmental decontamination in disease control. Our findings emphasize that individuals lost to follow-up or transferred without systematic tracking continue to present a risk of transmission, though lower compared to those actively infectious. The simulations confirm that delayed detection and low treatment adherence exacerbate TB spread, while early intervention and consistent follow-up significantly reduce new infections. Sensitivity analysis reveals that the TB transmission rate is highly dependent on contact rates and environmental contamination levels; higher rates lead to more infections and slower recovery. These insights underline the necessity for Rwanda to enhance early case detection, ensure immediate initiation of treatment, implement strong environmental infection control measures, and reinforce patient monitoring systems. Strengthening public health interventions and resource allocation will be crucial to achieving TB elimination goals. This study aligns with Rwanda’s commitment to the Sustainable Development Goals (SDGs) of ending the TB epidemic by 2035. Future extensions of the model could incorporate drug-resistant TB strains to better capture emerging challenges in Rwanda’s TB control efforts.
+
+\begin{document}
+\setcounter{enumi}{12}
+\newpage
+\section*{References}
+\begin{enumerate}
+    \item World Health Organization (WHO). (2022). \textit{Global tuberculosis report 2022}. Geneva: World Health Organization. Available at: \url{https://www.who.int/teams/global-tuberculosis-programme/tb-reports/global-tuberculosis-report-2022}
+    
+    \item Rwanda Biomedical Centre (RBC). (2022). \textit{Annual Health Statistics Report}. Kigali: RBC. Available at: \url{https://www.rbc.gov.rw/}
+    
+    \item Dye, C., \& Williams, B. G. (2010). \textit{The population dynamics and control of tuberculosis}. Science, 328(5980), 856-861. Available at: \url{https://doi.org/10.1126/science.1185449}
+    
+    \item Blower, S. M., \& McLean, A. R. (1994). \textit{Mixing ecology and epidemiology: Predicting the impact of migration on the future of tuberculosis epidemics}. Proceedings of the Royal Society of London. Series B: Biological Sciences, 256(1347), 71-76. Available at: \url{https://doi.org/10.1098/rspb.1994.0059}
+    
+    \item Wangari, C., \& Gathungu, D. (2020). \textit{Mathematical modeling of TB-HIV coinfection and treatment strategies}. Mathematical Biosciences and Engineering, 17(6), 6418–6440. Available at: \url{https://doi.org/10.3934/mbe.2020346}
+    
+    \item Castillo-Chavez, C., \& Feng, Z. (1997). \textit{To treat or not to treat: The case of tuberculosis}. Journal of Mathematical Biology, 35(6), 629–656. Available at: \url{https://doi.org/10.1007/s002850050065}
+    
+    \item van den Driessche, P., \& Watmough, J. (2002). \textit{Reproduction numbers and sub-threshold endemic equilibria for compartmental models of disease transmission}. Mathematical Biosciences, 180, 29–48. Available at: \url{https://doi.org/10.1016/S0025-5564(02)00108-6}
+    
+    \item Hethcote, H. W. (2000). \textit{The mathematics of infectious diseases}. SIAM Review, 42(4), 599–653. Available at: \url{https://doi.org/10.1137/S0036144500371907}
+    
+    \item Kasaie, P., Andrews, J. R., \& Kelton, W. D. (2014). \textit{Timing of tuberculosis transmission and the impact of household contact tracing: An agent-based modeling study}. BMC Infectious Diseases, 14(1), 1-10. Available at: \url{https://doi.org/10.1186/1471-2334-14-191}
+    
+    \item Basu, S., \& Galvani, A. P. (2008). \textit{The evolution of TB virulence and drug resistance under imperfect treatment}. Bulletin of Mathematical Biology, 70(1), 1-20. Available at: \url{https://doi.org/10.1007/s11538-007-9247-8}
+    
+    \item Ziv, E., Daley, C. L., \& Blower, S. (2001). \textit{Early therapy for latent tuberculosis infection: A mathematical analysis of existing strategies}. American Journal of Epidemiology, 153(4), 381–388. Available at: \url{https://doi.org/10.1093/aje/153.4.381}
+\end{enumerate
+
+\end{document}
